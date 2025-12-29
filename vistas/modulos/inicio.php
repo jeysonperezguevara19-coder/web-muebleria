@@ -1,0 +1,123 @@
+<style>
+  .content {
+    min-height: calc(100vh - 150px); /* Ajusta esta altura si lo necesitas */
+    background: #fff; /* Mantiene fondo blanco */
+    padding-bottom: 30px;
+}
+
+.content-wrapper {
+    background: #fff;
+}
+</style>
+<div class="content-wrapper">
+
+  <section class="content-header">
+    
+    <h1>
+      
+      PAGINA DE INICIO
+      
+      <small>Panel de Control</small>
+    
+    </h1>
+
+    <ol class="breadcrumb">
+      
+      <li><a href="inicio"><i class="fa fa-dashboard"></i> INICIO</a></li>
+      
+      <li class="active">PAGINA DE INICIO</li>
+    
+    </ol>
+
+  </section>
+
+  <section class="content">
+
+    <div class="row">
+      
+    <?php
+
+    if($_SESSION["perfil"] =="Administrador"){
+
+      include "inicio/cajas-superiores.php";
+
+    }
+
+    ?>
+
+    </div> 
+
+     <div class="row">
+       
+        <div class="col-lg-12">
+
+          <?php
+
+          if($_SESSION["perfil"] =="Administrador"){
+          
+           include "reportes/grafico-ventas.php";
+
+          }
+
+          ?>
+
+        </div>
+
+        <div class="col-lg-6">
+
+          <?php
+
+          if($_SESSION["perfil"] =="Administrador"){
+          
+           include "reportes/productos-mas-vendidos.php";
+
+         }
+
+          ?>
+
+        </div>
+
+         <div class="col-lg-6">
+
+          <?php
+
+          if($_SESSION["perfil"] =="Administrador"){
+          
+           include "inicio/productos-recientes.php";
+
+         }
+
+          ?>
+
+        </div>
+
+         <div class="col-lg-12">
+           
+          <?php
+
+          if($_SESSION["perfil"] || "Especial" || "Vendedor"){
+
+             echo '<div class="box box-success">
+
+             <div class="box-header">
+
+             <h1>Bienvenid@ ' .$_SESSION["nombre"].'</h1>
+
+             </div>
+
+             </div>'
+
+             ;
+
+          }
+
+          ?>
+
+
+         </div>
+
+     </div>
+
+  </section>
+ 
+</div>
